@@ -298,6 +298,7 @@ class ViewerRasterLayer(ViewerLayer):
         self.lut = viewerLUT.ViewerLUT()
         self.stretch = None
         self.image = None
+        self.filename = None
 
         # connect the signals from the RAT and LUT back to the layermanager
         self.lut.newProgress.connect(layermanager.newProgress)
