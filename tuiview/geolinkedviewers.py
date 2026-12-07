@@ -45,7 +45,8 @@ class GeolinkedViewers(QObject):
     lastViewerClosed = Signal(name='lastViewerClosed')
     "signal emitted when there are no viewers left"
     onGeolinkMove = Signal(float, float, float, name='onGeolinkMove')
-    "signal emitted when there has been a geolinl"
+    "signal emitted when there has been a geolink"
+    onQueryMove = Signal(float, float, name='onQueryMove')
 
     def __init__(self, loadPlugins=True):
         QObject.__init__(self)
@@ -410,6 +411,10 @@ class GeolinkedViewers(QObject):
             # identify them.
             if id(viewer.viewwidget) != obj.senderid:
                 viewer.viewwidget.doGeolinkQueryPoint(obj.easting, obj.northing)
+
+        # lastly, any non-windows that have subscribed to the special signal
+        # ie. plugins 
+        self.onQueryMove.emit(obj.easting, obj.northing)
 
     def writeViewersStateObj(self, fileobj):
         """
