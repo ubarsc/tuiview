@@ -47,6 +47,7 @@ class GeolinkedViewers(QObject):
     onGeolinkMove = Signal(float, float, float, name='onGeolinkMove')
     "signal emitted when there has been a geolink"
     onQueryMove = Signal(float, float, name='onQueryMove')
+    "signal emitted when there has been a query"
 
     def __init__(self, loadPlugins=True):
         QObject.__init__(self)
