@@ -1,3 +1,18 @@
+Version 1.3.8 (2026-12-22)
+--------------------------
+* Calculate extents of a reprojected vector so 
+  "Zoom to Layer extent" works properly.
+* Add signals that are emitted when there is a geolink move
+  or query point so plugins can get these notifications.
+* Support GFT_DateTime RAT columns (since GDAL 3.12) and ignore WKB columns
+  and any other new column types that we don't understand.
+  Note: when using GFT_DateTime a timezone must be supplied
+  otherwise GDAL will crash. See https://github.com/OSGeo/gdal/pull/15439.
+* Use `exec()` rather than `exec_()` (which is now deprecated in PySide)
+  for launching dialogs.
+* Add versions of the save state and restore state functions that
+  work on a file-like object instead of just a filename. 
+
 Version 1.3.7 (2026-04-15)
 --------------------------
 * Add back missing icons
