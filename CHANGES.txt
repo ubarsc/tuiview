@@ -1,4 +1,4 @@
-Version 1.3.8 (2026-12-20)
+Version 1.3.8 (2026-12-22)
 --------------------------
 * Calculate extents of a reprojected vector so 
   "Zoom to Layer extent" works properly.
